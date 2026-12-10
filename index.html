@@ -1,592 +1,1386 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://kit.fontawesome.com/b44141ae9b.js" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="estilos\inicio.css">
-    <link rel="stylesheet" href="estilos\segunda_seccion.css">
-    <link rel="stylesheet" href="estilos\tercera_seccion.css">
-    <link rel="stylesheet" href="estilos\cuarta_seccion.css">
-    <link rel="stylesheet" href="estilos\quinta_seccion.css">
-    <link rel="stylesheet" href="estilos\sexta_seccion.css">
-    <link rel="stylesheet" href="estilos\septima_seccion.css">
-    <link rel="stylesheet" href="estilos\octava_seccion.css">
+    <title>Junior Ibañez | Desarrollador Flutter & Creador de Contenido</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <title>Portafolio</title>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#060913',
+                            900: '#0a0f1c',
+                            800: '#111827',
+                            700: '#1e293b',
+                        },
+                        brand: {
+                            cyan: '#38bdf8',
+                            indigo: '#818cf8',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos base y utilidades de Glassmorphism */
+        body {
+            background-color: #0a0f1c;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.14);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow: 0 12px 32px -8px rgba(56, 189, 248, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .glass-nav {
+            background: rgba(10, 15, 28, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-gradient-brand {
+            background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+        }
+
+        /* Animación de aparición suave al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Barras de progreso */
+        .skill-fill {
+            transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
 </head>
-<body>
-    <!--BARRA DE MENU-->
-    <div class="contenedor-header">
-        <header>
-            <div class="logo">
-                <a href="#">JUNIOR</a>
-            </div>
+<body class="antialiased selection:bg-brand-cyan/30 selection:text-brand-cyan">
 
-            <nav id="nav">
-                <ul>
-                    <li><a href="#inicio" onclick="seleccionar()">INICIO</a></li>
-                    <li><a href="#sobremi" onclick="seleccionar()">SOBRE MI</a></li>
-                    <li><a href="#skills" onclick="seleccionar()">HABILIDADES</a></li>
-                    <li><a href="#curriculum" onclick="seleccionar()">CURRICULUM</a></li>
-                    <li><a href="#actividades" onclick="seleccionar()">ACTIVIDADES</a></li>
-                    <li><a href="#designs" onclick="seleccionar()">DISEÑO</a></li>
-                    <li><a href="#videos" onclick="seleccionar()">VIDEOS</a></li>
-                </ul>
-            </nav>
-
-            <div class="nav-responsive" onclick="mostrarOcultarMenu()">
-                <i class="fa-solid fa-bars"></i>
-            </div>
-        </header>
+    <!-- Fondos ambientales decorativos -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-32 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl"></div>
     </div>
-    <!--PRIMERA SECCION-->
-    <section id="inicio" class="inicio">
-        <div class="contenedor-banner">
-            <div class="contenedor-img">
-                <img src="imagenes/FOTO-CV.png" alt="">
+
+    <!-- ==========================================
+         1. HEADER / NAVEGACIÓN FIJA
+    =========================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center gap-2 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-brand flex items-center justify-center text-white font-heading font-extrabold text-lg shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">
+                        J
+                    </div>
+                    <span class="font-heading font-extrabold text-xl tracking-tight text-white">
+                        JUNIOR<span class="text-brand-cyan">.DEV</span>
+                    </span>
+                </a>
+
+                <!-- Menú Desktop -->
+                <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2">
+                    <a href="#inicio" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Inicio</a>
+                    <a href="#sobremi" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Sobre Mí</a>
+                    <a href="#especialidades" class="px-3 py-2 rounded-lg text-sm font-medium text-brand-cyan bg-sky-500/10 hover:bg-sky-500/20 transition-colors">Especialidades</a>
+                    <a href="#habilidades" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Habilidades</a>
+                    <a href="#experiencia" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Currículum</a>
+                    <a href="#apps" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Apps</a>
+                    <a href="#diseno-ui" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Diseño UI</a>
+                    <a href="#videos" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Videos</a>
+                </nav>
+
+                <!-- Botón CTA Desktop & Menú Móvil -->
+                <div class="flex items-center gap-3">
+                    <a href="mailto:ibanezjunior59@gmail.com" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-brand hover:opacity-95 shadow-lg shadow-sky-500/20 transition-all">
+                        <i class="fa-regular fa-paper-plane text-xs"></i> Contactar
+                    </a>
+
+                    <button id="mobile-menu-btn" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 focus:outline-none transition-colors">
+                        <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
             </div>
-            <h1>JUNIOR IBAÑEZ</h1>
-            <h2>Estudiante de ingenieria de Sistemas e Informática</h2>
-            <div class="redes">
-                <a href="https://www.linkedin.com/in/junior-iba%C3%B1ez-009577236/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://github.com/junior-iba1904/junior-iba1904" target="_blank"><i class="fa-brands fa-github"></i></a>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-dark-900/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-6 space-y-1">
+            <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-brand-cyan">Inicio</a>
+            <a href="#sobremi" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-brand-cyan">Sobre Mí</a>
+            <a href="#especialidades" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-brand-cyan bg-sky-500/10">Especialidades (Flutter & CapCut)</a>
+            <a href="#habilidades" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-brand-cyan">Habilidades</a>
+            <a href="#experiencia" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-brand-cyan">Currículum</a>
+            <a href="#apps" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-brand-cyan">Apps</a>
+            <a href="#diseno-ui" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-brand-cyan">Diseño UI</a>
+            <a href="#videos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/5 hover:text-brand-cyan">Videos</a>
+            <div class="pt-3 px-2">
+                <a href="mailto:ibanezjunior59@gmail.com" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-semibold text-white bg-gradient-brand">
+                    <i class="fa-solid fa-envelope"></i> ibanezjunior59@gmail.com
+                </a>
             </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         2. HERO / INICIO
+    =========================================== -->
+    <section id="inicio" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 lg:pt-40 lg:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
+            
+            <!-- Contenido textual -->
+            <div class="flex-1 text-center lg:text-left space-y-6">
+                <!-- Badge de disponibilidad -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-sky-500/10 border border-sky-400/25 text-brand-cyan text-xs sm:text-sm font-medium">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400"></span>
+                    </span>
+                    Desarrollador Mobile Flutter & Creador de Contenido
+                </div>
+
+                <!-- Título Principal -->
+                <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-tight">
+                    Hola, soy <br class="hidden sm:inline">
+                    <span class="text-gradient">Junior Ibañez</span>
+                </h1>
+
+                <!-- Subtítulo Profesional -->
+                <p class="text-base sm:text-lg lg:text-xl text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    <strong class="text-white font-semibold">Ingeniero de Sistemas e Informática</strong> | Especialista en el desarrollo de <span class="text-brand-cyan font-medium">Apps Móviles con Flutter</span> y <span class="text-brand-indigo font-medium">Edición de Video con CapCut</span> para impulsar productos digitales.
+                </p>
+
+                <!-- Botones de Acción -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                    <a href="#apps" class="px-6 py-3.5 rounded-xl font-semibold text-white bg-gradient-brand hover:opacity-95 shadow-lg shadow-sky-500/25 flex items-center gap-2 transition-all hover:-translate-y-0.5">
+                        <i class="fa-solid fa-mobile-screen-button"></i> Ver Proyectos
+                    </a>
+                    <a href="mailto:ibanezjunior59@gmail.com" class="px-6 py-3.5 rounded-xl font-semibold text-slate-200 bg-white/5 hover:bg-white/10 border border-white/10 flex items-center gap-2 transition-all hover:-translate-y-0.5">
+                        <i class="fa-regular fa-envelope"></i> Contactar
+                    </a>
+                </div>
+
+                <!-- Enlaces Sociales -->
+                <div class="flex items-center justify-center lg:justify-start gap-4 pt-3">
+                    <a href="https://www.linkedin.com/in/junior-iba%C3%B1ez-009577236/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-11 h-11 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-brand-cyan text-xl">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://github.com/junior-iba1904/junior-iba1904" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-11 h-11 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-white text-xl">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@saborrecetasperuanas?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-11 h-11 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-pink-400 text-xl">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                    <a href="https://youtube.com/@rjeditsmusic?si=7i_z84R0doYYwBU6" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-11 h-11 rounded-xl glass-card flex items-center justify-center text-slate-300 hover:text-red-400 text-xl">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Imagen de Perfil con Fallback Elegante -->
+            <div class="relative flex-shrink-0 animate-float">
+                <div class="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-sky-400 via-indigo-500 to-cyan-300 opacity-60 blur-lg"></div>
+                <div class="relative w-60 h-60 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full p-1.5 bg-gradient-to-tr from-sky-400 to-indigo-500 shadow-2xl">
+                    <div class="w-full h-full rounded-full overflow-hidden bg-dark-800 flex items-center justify-center relative">
+                        <img src="imagenes/FOTO-CV.png" 
+                             alt="Ralph Junior Ibañez Chanamé" 
+                             class="w-full h-full object-cover"
+                             onerror="this.onerror=null; this.src='https://placehold.co/400x400/111827/38bdf8?text=Junior+Iba%C3%B1ez';">
+                    </div>
+                </div>
+                <!-- Tarjeta flotante de experiencia -->
+                <div class="absolute -bottom-3 -left-3 sm:left-0 glass-card px-4 py-2.5 rounded-2xl flex items-center gap-3 shadow-xl">
+                    <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-brand-cyan flex items-center justify-center">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400">Apps Publicadas</p>
+                        <p class="text-sm font-bold text-white">Google Play Store</p>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </section>
 
-    <!--SEGUNDA SECCION-->
-    <section id="sobremi" class="sobremi">
-        <div class="contenedor-second">
-            <h2>Sobre Mi</h2>
-            <p><span>Hola, me llamo Ralph Junior Ibañez Chanamé, </span> y soy un estudiante de la carrera de Ingeniería de Sistemas e informática 
-                de la Universidad Tecnológica del Perú, apasionado en el desarrollo de aplicaciones móviles y sitios web. Busco oportunidades para aplicar
-                mis conocimientos y ganar experiencia práctica en el diseño y desarrollo de interfaces de usuarios.</p>
+    <!-- ==========================================
+         3. SOBRE MÍ
+    =========================================== -->
+    <section id="sobremi" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-cyan">Perfil Profesional</span>
+            <h2 class="font-heading font-bold text-3xl sm:text-4xl text-white mt-2">Sobre Mí</h2>
+            <div class="w-16 h-1 bg-gradient-brand mx-auto mt-4 rounded-full"></div>
+        </div>
 
-            <div class="fila">
-            <!--datos personales-->
-            <div class="col">
-                <h3>Datos personales</h3>
-                <ul>
-                    <li>
-                        <strong>Cumpleaños</strong>
-                        04-06-2003
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Biografía -->
+            <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-indigo-500/15 text-brand-indigo text-xs font-semibold">
+                    <i class="fa-solid fa-award"></i> Quinto Superior • Ingeniería de Sistemas e Informática (UTP)
+                </div>
+                <h3 class="font-heading font-bold text-2xl text-white">
+                    Ralph Junior Ibañez Chanamé
+                </h3>
+                <p class="text-slate-300 leading-relaxed text-base">
+                    Soy egresado de la carrera de <strong class="text-white">Ingeniería de Sistemas e Informática</strong> de la Universidad Tecnológica del Perú (UTP), ubicado en Chiclayo, Perú. Me apasiona transformar ideas en soluciones móviles de alto impacto, combinando el desarrollo multiplataforma en Flutter con el diseño centrado en el usuario (UI/UX).
+                </p>
+                <p class="text-slate-300 leading-relaxed text-base">
+                    Mi enfoque técnico se basa en construir aplicaciones robustas, fluidas y escalables con <strong class="text-brand-cyan">Flutter</strong>, aplicando principios de <strong class="text-white">Arquitectura Limpia (Clean Architecture)</strong>, soporte offline, gestión eficiente del estado e integraciones en la nube con Firebase. Además, complemento mis productos digitales mediante la edición de video dinámica en <strong class="text-brand-indigo">CapCut</strong> para potenciar su alcance y retención en redes sociales.
+                </p>
+
+                <!-- Intereses -->
+                <div class="pt-4 border-t border-white/10">
+                    <h4 class="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-4">Intereses Personales</h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-dark-900/70 border border-white/5 hover:border-brand-cyan/30 transition-colors">
+                            <i class="fa-solid fa-gamepad text-brand-cyan"></i>
+                            <span class="text-sm font-medium text-slate-200">Juegos</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-dark-900/70 border border-white/5 hover:border-brand-cyan/30 transition-colors">
+                            <i class="fa-solid fa-headphones text-brand-indigo"></i>
+                            <span class="text-sm font-medium text-slate-200">Música</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-dark-900/70 border border-white/5 hover:border-brand-cyan/30 transition-colors">
+                            <i class="fa-solid fa-bicycle text-brand-cyan"></i>
+                            <span class="text-sm font-medium text-slate-200">Ciclismo</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-dark-900/70 border border-white/5 hover:border-brand-cyan/30 transition-colors">
+                            <i class="fa-solid fa-basketball text-brand-indigo"></i>
+                            <span class="text-sm font-medium text-slate-200">Básquet</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-dark-900/70 border border-white/5 hover:border-brand-cyan/30 transition-colors">
+                            <i class="fa-solid fa-futbol text-brand-cyan"></i>
+                            <span class="text-sm font-medium text-slate-200">Fútbol</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-dark-900/70 border border-white/5 hover:border-brand-cyan/30 transition-colors">
+                            <i class="fa-solid fa-meteor text-brand-indigo"></i>
+                            <span class="text-sm font-medium text-slate-200">Astronomía</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta Datos Personales -->
+            <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <h3 class="font-heading font-bold text-xl text-white flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-sky-500/15 text-brand-cyan flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-address-card"></i>
+                    </span>
+                    Datos Personales
+                </h3>
+
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-4 p-3.5 rounded-2xl bg-dark-900/60 border border-white/5">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-brand-cyan flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-cake-candles"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-slate-400">Fecha de Nacimiento</span>
+                            <span class="text-sm sm:text-base font-medium text-white">04 de Junio, 2003 (04-06-2003)</span>
+                        </div>
                     </li>
-                    <li>
-                        <strong>Teléfono</strong>
-                        +51 944 422 426
+
+                    <li class="flex items-start gap-4 p-3.5 rounded-2xl bg-dark-900/60 border border-white/5">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-brand-indigo flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-slate-400">Teléfono / WhatsApp</span>
+                            <a href="tel:+51944422426" class="text-sm sm:text-base font-medium text-white hover:text-brand-cyan transition-colors">+51 944 422 426</a>
+                        </div>
                     </li>
-                    <li>
-                        <strong>Email</strong>
-                        ibanezjunior59@gmail.com
+
+                    <li class="flex items-start gap-4 p-3.5 rounded-2xl bg-dark-900/60 border border-white/5">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-brand-cyan flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <span class="block text-xs text-slate-400">Correo Electrónico</span>
+                            <div class="flex items-center gap-2">
+                                <a href="mailto:ibanezjunior59@gmail.com" class="text-sm sm:text-base font-medium text-white hover:text-brand-cyan truncate transition-colors">
+                                    ibanezjunior59@gmail.com
+                                </a>
+                                <button onclick="copiarEmail()" title="Copiar correo" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-colors">
+                                    <i class="fa-regular fa-copy text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="flex items-start gap-4 p-3.5 rounded-2xl bg-dark-900/60 border border-white/5">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-brand-indigo flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-slate-400">Ubicación</span>
+                            <span class="text-sm sm:text-base font-medium text-white">Chiclayo, Lambayeque - Perú</span>
+                        </div>
                     </li>
                 </ul>
-            </div>
 
-            <!--intereses-->
-            <div class="col">
-                <h3>Intereses</h3>
-                <div class="contenedor-intereses">
-                    <div class="intereses">
-                        <i class="fa-solid fa-gamepad"></i>
-                        <span>JUEGOS</span>
-                    </div>
-                    <div class="intereses">
-                        <i class="fa-solid fa-headphones"></i>
-                        <span>MUSICA</span>
-                    </div>
-                    <div class="intereses">
-                        <i class="fa-solid fa-bicycle"></i>
-                        <span>CICLISMO</span>
-                    </div>
-                    <div class="intereses">
-                        <i class="fa-solid fa-basketball"></i>
-                        <span>BASQUET</span>
-                    </div>
-                    <div class="intereses">
-                        <i class="fa-solid fa-futbol"></i>
-                        <span>FUTBOL</span>
-                    </div>
-                    <div class="intereses">
-                        <i class="fa-solid fa-meteor"></i>
-                        <span>ASTRONOMIA</span>
-                    </div>
-                </div>
-            </div>
-            </div>
-        </div>
-    </section>
-
-    <!--TERCERA SECCION-->
-    <section class="skills" id="skills">
-        <div class="contenedor-thirt">
-            <h2>SKILLS</h2>
-            <div class="fila">
-                <!--HABILIDADES TECNICAS-->
-                <div class="col">
-                    <h3>Habilidades tecnicas</h3>
-                    <div class="skill">
-                        <span>JAVASCRIPT</span>
-                        <div class="barra-skill">
-                            <div class="progreso javascript">
-                                <span>45%</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="skill">
-                        <span>HTML & CSS</span>
-                        <div class="barra-skill">
-                            <div class="progreso htmlcss">
-                                <span>55%</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="skill">
-                        <span>BASE DE DATOS</span>
-                        <div class="barra-skill">
-                            <div class="progreso base">
-                                <span>50%</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="skill">
-                        <span>JAVA</span>
-                        <div class="barra-skill">
-                            <div class="progreso java">
-                                <span>25%</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="skill">
-                        <span>FLUTTER</span>
-                        <div class="barra-skill">
-                            <div class="progreso flutter">
-                                <span>70%</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!--HABILIDADES PERSONALES-->
-                <div class="col">
-                    <h3>Habilidades personales</h3>
-                    <div class="skill">
-                        <span>COMUNICACIÓN</span>
-                        <div class="barra-skill">
-                            <div class="progreso comunicacion">
-                                <span>65%</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="skill">
-                        <span>TRABAJO EN EQUIPO</span>
-                        <div class="barra-skill">
-                            <div class="progreso group">
-                                <span>80%</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="skill">
-                        <span>CREATIVIDAD</span>
-                        <div class="barra-skill">
-                            <div class="progreso creatividad">
-                                <span>80%</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="skill">
-                        <span>PUNTUALIDAD</span>
-                        <div class="barra-skill">
-                            <div class="progreso puntualidad">
-                                <span>90%</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="skill">
-                        <span>RESPONSABILIDAD</span>
-                        <div class="barra-skill">
-                            <div class="progreso respon">
-                                <span>85%</span>
-                            </div>
-                        </div>
-                    </div>
+                <!-- Notificación de copiado -->
+                <div id="copy-toast" class="hidden text-center text-xs font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 py-2 px-3 rounded-xl">
+                    ¡Correo copiado al portapapeles!
                 </div>
             </div>
         </div>
     </section>
 
-    <!--CUARTA SECCION-->
-    <section class="curriculum" id="curriculum">
-        <div class="contenedor-four">
-            <h2>Curriculum</h2>
-            <div class="fila">
-                <div class="col izquierda">
-                    <h3>Educación</h3>
-                    <div class="item izq">
-                        <h4>Ingenieria de sistemas e informática</h4>
-                        <span class="lugar">Universidad Tecnológica del Perú</span>
-                        <span class="fecha">2020 - 2024</span>
-                        <p>Llevo 3 años y medio estudiando en esta universidad, por un tiempo estudié de manera virtual por la pandemia,
-                            y recién en este año comencé a estudiar de manera presencial. En este primer periodo 2023 obtuve el quinto 
-                            superior de mi carrera.
-                        </p>
-                        <div class="conectori">
-                            <div class="circuloi"></div>
-                        </div>    
-                    </div>
-                </div>
-
-                <div class="col derecha">
-                    <h3>Experiencia de trabajo o proyectos</h3>
-                    <div class="item der">
-                                            <h4>Practicante Flutter</h4>
-                                            <span class="lugar">Inspira Te ilumina - StartUp</span>
-                                            <span class="fecha">14/07/2025 - 28/02/2026</span>
-                                            <p>- Optimización de interfaces y vistas para mejorar la experiencia de usuario (UX).</p>
-                                            <p>- Resolución de errores críticos y crashes mediante el análisis de Firebase Crashlytics.</p>
-                                            <p>- Desarrollo de Cloud Functions con Node.js para la lógica de negocio en Firebase.</p>
-                                            <p>- Implementación de notificaciones push mediante Firebase Cloud Messaging.</p>
-                                            <p>- Modelado de datos para la arquitectura de nuevas funcionalidades.</p>
-                                            <p>- Integración nativa de Google Wallet dentro de la aplicación.</p>
-                                            <p>- Integración de pasarela de pagos - Mercado Pago.</p>
-                                            <p>- Diseño de UI/UX para nuevas secciones y pantallas de la aplicación.</p>
-                                            <div class="conectord">
-                                                <div class="circulod"></div>
-                                            </div>
-                                            </div>
-                    <div class="item der">
-                                            <h4>Proyecto de aplicativo móvil</h4>
-                                            <span class="lugar">MetaUp: logros y objetivos - Proyecto personal</span>
-                                            <span class="fecha">27/01/2025 - 06/03/2025</span>
-                                            <p>Este proyecto personal tiene como objetivo ayudar 
-                                                a los usuarios a organizar y alcanzar sus metas de 
-                                                manera efectiva. La aplicación permite registrar 
-                                                metas, administrar tareas asociadas y llevar un 
-                                                seguimiento de logros alcanzados. Además, 
-                                                incluye una funcionalidad para programar 
-                                                recordatorios mediante notificaciones locales y la 
-                                                opción de generar copias de seguridad de los 
-                                                datos.
-                                                La app fue desarrollada en Flutter utilizando las siguienes características: 
-                                                    - Riverpod (gestión de estado) 
-                                                    - Arquitectura limpia (estructura del aplicativo) 
-                                                    - SQLite (base de datos local) 
-                                                    - Shared Preferences (almacenamiento interno) 
-                                                    - Flutter Local Notifications (notificaciones 
-                                                    programadas)
-                                            </p>
-                                            <div class="conectord">
-                                                <div class="circulod"></div>
-                                            </div>
-                                            </div>
-                    <div class="item der">
-                                        <h4>Proyecto de aplicativo móvil</h4>
-                                        <span class="lugar">InfoMovil: comparar teléfonos - Proyecto personal</span>
-                                        <span class="fecha">18/11/2024 - 15/01/2025</span>
-                                        <p>Este proyecto personal tiene el objetivo de ayudar al usuario en conocer las caracteristicas que tiene
-                                            los celulares recien salidos al mercado. También, podrán hacer una comparación entre dos telefonos e ingresar 
-                                            al chatGPT enviando una pregunta predefinida sobre la diferencia de los dos celulares seleccionados.
-                                            Esta app se hizo con flutter utilizando estos paquetes:
-                                            - Riverpod (gestor de estado)
-                                            - arquitectura limpia (estructura del aplicativo)
-                                            - SQLFlite (datos internos)
-                                            - Shared Preferences (almacenamiento dentro del dispositivo)
-                                            - HTTP (conexión API)
-                                        </p>
-                                        <div class="conectord">
-                                            <div class="circulod"></div>
-                                        </div>
-                                        </div> 
-                    <div class="item der">
-                                    <h4>Proyecto de aplicativo móvil</h4>
-                                    <span class="lugar">Receta Sabor Peruano - Proyecto personal</span>
-                                    <span class="fecha">10/09/2024 - 04/11/2024</span>
-                                    <p>Este proyecto personal tiene el objetivo de publicar mi primer app en la tienda de play store,
-                                        resolviendo problemas rutinarias en la vida de los usuarios. Cada receta peruana mostrada en la app 
-                                        viene incluido un video de youtube para que te puedas ayudar en realizar el platillo. Esta app se hizo con
-                                        flutter utilizando estos paquetes:
-                                        - Riverpod (gestor de estado)
-                                        - arquitectura limpia (estructura del aplicativo)
-                                        - SQLFlite (datos internos)
-                                        - Shared Preferences (almacenamiento dentro del dispositivo)   
-                                    </p>
-                                    <div class="conectord">
-                                        <div class="circulod"></div>
-                                    </div>
-                                    </div>
-                    <div class="item der">
-                                <h4>Proyecto de aplicativo móvil</h4>
-                                <span class="lugar">Universidad Tecnológica del Perú - cursos</span>
-                                <span class="fecha">2021- 2024</span>
-                                <p>En el primer semestre del año 2024, se realizó un proyecto de reportes de incidencias, conformado por 
-                                    5 integrantes. Este proyecto se dividió por fases:
-                                    - primera fase: sistema de gestor de inventario
-                                    - segunda fase: sistema de gestor de incidencias
-                                    - tercera fase: aplicación móvil de reporte de incidencias ( esta fase estuve realizando)   
-                                </p>
-                                <div class="conectord">
-                                    <div class="circulod"></div>
-                                </div>
-                                </div> 
-
-                    <div class="item der">
-                            <h4>Proyectos de Programación web</h4>
-                            <span class="lugar">Universidad Tecnológica del Perú - cursos</span>
-                            <span class="fecha">2021- 2024</span>
-                            <p>Durante los estudios en la universidad estuve realizando proyectos de programación pedidos por los docentes.
-                                Como proyectos realizados con java, HTML, CSS y javascript, PHP. La base de datos que estuve realizando fueron SQL server y
-                                MySQL. Y lo que son de librerías, por el momento solo he utilizado bootstrap.   
-                            </p>
-                            <div class="conectord">
-                                <div class="circulod"></div>
-                            </div>
-                            </div>
-
-                    <div class="item der">
-                        <h4>Prácticante en soporte técnico y redes</h4>
-                        <span class="lugar">Municipalidad Provincial de Chiclayo - GTIE</span>
-                        <span class="fecha">18/08/2023 - 18/12/2023</span>
-                        <p>Estuve realizando mis prácticas por 3 meses en la municipalidad de chiclayo. He aprendido en el mantenimiento
-                            en las computadoras, estructuración de cables de red, configuración de cámaras, 
-                            Registro de inventario y configuración de switches.  
-                        </p>
-                        <div class="conectord">
-                            <div class="circulod"></div>
-                        </div>
-                        </div>  
-                    </div>
-                </div>
-            </div>
+    <!-- ==========================================
+         4. SECCIÓN DESTACADA: ESPECIALIDADES CORE (FLUTTER & CAPCUT)
+    =========================================== -->
+    <section id="especialidades" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-cyan">Fortalezas Principales</span>
+            <h2 class="font-heading font-bold text-3xl sm:text-4xl text-white mt-2">Especialidades Core</h2>
+            <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                Combinación estratégica entre ingeniería de software móvil y producción audiovisual de alto impacto para crear y posicionar productos digitales.
+            </p>
+            <div class="w-16 h-1 bg-gradient-brand mx-auto mt-4 rounded-full"></div>
         </div>
-    </section>
 
-    <!--QUINTA SECCION-->
-    <section class="actividades" id="actividades">
-        <div class="contenedor-five">
-            <h2>ACTIVIDADES</h2>
-            <p>Desarrollo de sitios web (proyectos de practica)</p>
-            <div class="galeria">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- TARJETA 1: DESARROLLO MÓVIL CON FLUTTER -->
+            <div class="glass-card rounded-3xl p-6 sm:p-9 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-40 h-40 bg-sky-500/10 rounded-full blur-2xl -mr-10 -mt-10 group-hover:bg-sky-500/20 transition-all"></div>
 
-                <div class="actividad">
-                    <img src="imagenes/anime.png">
-                    <a href="https://junior-iba1904.github.io/JRAnime/" target="_blank">
-                    <div class="overlay">
-                        <h3>Diseño Página anime</h3>
-                        <p>En proceso</p>
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-14 h-14 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-brand-cyan text-2xl shadow-lg shadow-sky-500/10">
+                        <i class="fa-solid fa-mobile-screen"></i>
                     </div>
-                    </a>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-cyan">Desarrollo Multiplataforma</span>
+                        <h3 class="font-heading font-bold text-2xl text-white">Apps Móviles con Flutter</h3>
+                    </div>
                 </div>
 
-                <div class="actividad">
-                    <img src="imagenes/yakumaraq.jpg">
-                    <a href="https://junior-iba1904.github.io/YAKUMARAQ/" target="_blank">
-                    <div class="overlay">
-                        <h3>Diseño Página estática</h3>
-                        <p>En proceso</p>
-                    </div>
-                    </a>
-                </div>
-
-                <div class="actividad">
-                    <img src="imagenes/compra-online.png">
-                    <a href="https://junior-iba1904.github.io/Tienda-online/" target="_blank">
-                    <div class="overlay">
-                        <h3>Compra Online - Básico</h3>
-                        <p>Terminado</p>
-                    </div>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!--SEXTA SECCION-->
-    <section class="apps" id="apps">
-        <div class="contenedor-six">
-            <h2>Aplicaciones moviles</h2>
-            <p>(No estan conectados a una base de datos, solo son de prueba)</p>
-            <p>(Por el momento solo esta habilitado para celulares android)</p>
-            <div class="galeria-app">
-                <h2>Registro de ganancias y gastos</h2>
-                <div class="app">
-                    <img src="imagenes/qrcode_generado.png">
-                    <div class="overlay">
-                        <h3>Escanear código QR</h3>
-                        <p>Terminado</p>
-                    </div>
-                    </a>
-                </div>
-
-                <h2>Recetas Sabor Peruano</h2>
-                <div class="app">
-                    <img src="imagenes/app_receta.png">
-                    <a href="https://play.google.com/store/apps/details?id=com.recetasperuanasapp.blogspot&pcampaignid=web_share" target="_blank">
-                    <div class="overlay">
-                        <h3>publicado en Play Store</h3>
-                        <p>Terminado</p>
-                    </div>
-                    </a>
-                </div>
-
-                <h2>InfoMovil: comparar teléfonos</h2>
-                <div class="app">
-                    <img src="imagenes/app_infomovil.png">
-                    <a href="https://play.google.com/store/apps/details?id=com.infomoviliaapp.blogspot&hl=es_419" target="_blank">
-                    <div class="overlay">
-                        <h3>publicado en Play Store</h3>
-                        <p>Terminado</p>
-                    </div>
-                    </a>
-                </div>
-
-                <h2>MetaUp - logros y objetivos</h2>
-                <div class="app">
-                    <img src="imagenes/app_metaup.png">
-                    <a href="https://play.google.com/store/apps/details?id=com.metaupapp.blogspot&hl=es_419" target="_blank">
-                    <div class="overlay">
-                        <h3>publicado en Play Store</h3>
-                        <p>Terminado</p>
-                    </div>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!--SEPTIMA SECCION-->
-    <section class="designs" id="designs">
-        <div class="contenedor-sep">
-            <h2>Diseño UI</h2>
-            <div class="galeria-design">
-                <div>
-                <h2>Droguería Corporación Centralfarma EIRL</h2>
-                <p>Este diseño se hizo para un trabajo academico de mi universidad,
-                    con el objetivo de realizar un aplicativo móvil para el control de 
-                    envios de productos farmacéuticos.
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                    Experiencia sólida desarrollando aplicaciones nativas multiplataforma (<strong class="text-white">Android / iOS</strong>) con <strong class="text-brand-cyan">Dart y Flutter</strong>, enfocadas en rendimiento fluido, código mantenible y publicación real en <strong class="text-white">Google Play Store</strong>.
                 </p>
-                </div>
-                <div class="design">
-                    <img src="imagenes/UI1.png">
-                    <a href="https://www.figma.com/file/ZT2p0af8mtbafGznOgcFFh/Figma-Basics?type=design&node-id=0%3A286&mode=design&t=hQhFDCbhILwqbiVb-1" target="_blank">
-                    <div class="overlay">
-                        <h3>Escanear código QR</h3>
-                        <p>Terminado</p>
+
+                <div class="space-y-3.5 mb-7">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-brand-cyan mt-1 text-sm"></i>
+                        <p class="text-sm text-slate-300"><strong class="text-white">Persistencia & Soporte Offline:</strong> Almacenamiento local robusto mediante <span class="text-white font-medium">SQLite / SQLFlite</span>, caché local y <span class="text-white font-medium">Shared Preferences</span>, más consumo de <span class="text-white font-medium">APIs REST (HTTP)</span>.</p>
                     </div>
-                    </a>
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-brand-cyan mt-1 text-sm"></i>
+                        <p class="text-sm text-slate-300"><strong class="text-white">Ecosistema Firebase:</strong> Autenticación con Google, modelado en <span class="text-white font-medium">Firestore</span>, <span class="text-white font-medium">Cloud Functions (Node.js)</span>, notificaciones push (<span class="text-white font-medium">FCM</span>) y diagnóstico en <span class="text-white font-medium">Crashlytics</span>.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-brand-cyan mt-1 text-sm"></i>
+                        <p class="text-sm text-slate-300"><strong class="text-white">Integraciones & Rendimiento:</strong> Implementación de <span class="text-brand-cyan font-medium">Google Wallet</span>, pasarelas de pago (<span class="text-brand-cyan font-medium">Mercado Pago</span>), animaciones interactivas y optimización de recursos.</p>
+                    </div>
+                </div>
+
+                <!-- Tags tecnológicos -->
+                <div class="flex flex-wrap gap-2 pt-4 border-t border-white/10">
+                    <span class="px-3 py-1 rounded-lg bg-sky-500/10 border border-sky-400/20 text-brand-cyan text-xs font-medium">Flutter & Dart</span>
+                    <span class="px-3 py-1 rounded-lg bg-sky-500/10 border border-sky-400/20 text-brand-cyan text-xs font-medium">Riverpod</span>
+                    <span class="px-3 py-1 rounded-lg bg-sky-500/10 border border-sky-400/20 text-brand-cyan text-xs font-medium">Clean Architecture</span>
+                    <span class="px-3 py-1 rounded-lg bg-sky-500/10 border border-sky-400/20 text-brand-cyan text-xs font-medium">SQLite & Caché Offline</span>
+                    <span class="px-3 py-1 rounded-lg bg-sky-500/10 border border-sky-400/20 text-brand-cyan text-xs font-medium">Firebase</span>
+                    <span class="px-3 py-1 rounded-lg bg-sky-500/10 border border-sky-400/20 text-brand-cyan text-xs font-medium">Google Wallet & Mercado Pago</span>
                 </div>
             </div>
 
-            <div class="galeria-design">
+            <!-- TARJETA 2: EDICIÓN DE VIDEO CON CAPCUT -->
+            <div class="glass-card rounded-3xl p-6 sm:p-9 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 w-40 h-40 bg-indigo-500/10 rounded-full blur-2xl -mr-10 -mt-10 group-hover:bg-indigo-500/20 transition-all"></div>
+
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-brand-indigo text-2xl shadow-lg shadow-indigo-500/10">
+                        <i class="fa-solid fa-clapperboard"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-indigo">Contenido Digital & Marketing</span>
+                        <h3 class="font-heading font-bold text-2xl text-white">Edición de Video con CapCut</h3>
+                    </div>
+                </div>
+
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                    Dominio práctico de <strong class="text-white">CapCut</strong> para la producción y edición de contenido audiovisual estratégico orientado a promocionar aplicaciones móviles, captar atención en los primeros segundos y aumentar las descargas orgánicas.
+                </p>
+
+                <div class="space-y-3.5 mb-7">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-brand-indigo mt-1 text-sm"></i>
+                        <p class="text-sm text-slate-300"><strong class="text-white">Videos Cortos de Alto Impacto:</strong> Edición ágil de <span class="text-brand-indigo font-medium">Reels, TikToks y YouTube Shorts</span> con estructura de gancho visual (hook), demostración de producto y llamado a la acción (CTA).</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-brand-indigo mt-1 text-sm"></i>
+                        <p class="text-sm text-slate-300"><strong class="text-white">Ritmo & Dinamismo Visual:</strong> Cortes precisos sincronizados al ritmo musical (beat sync), uso estratégico de <span class="text-white font-medium">keyframes</span>, zooms dinámicos y transiciones fluidas.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-brand-indigo mt-1 text-sm"></i>
+                        <p class="text-sm text-slate-300"><strong class="text-white">Subtítulos & Tipografía Animada:</strong> Creación de subtítulos dinámicos llamativos, resaltado de palabras clave y efectos visuales que maximizan la retención sin sonido.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-brand-indigo mt-1 text-sm"></i>
+                        <p class="text-sm text-slate-300"><strong class="text-white">Acabado & Adaptación Multi-formato:</strong> Corrección de color, limpieza de audio y exportación optimizada tanto en formato vertical (<span class="text-white font-medium">9:16</span>) como horizontal (<span class="text-white font-medium">16:9</span>).</p>
+                    </div>
+                </div>
+
+                <!-- Tags de edición -->
+                <div class="flex flex-wrap gap-2 pt-4 border-t border-white/10">
+                    <span class="px-3 py-1 rounded-lg bg-indigo-500/10 border border-indigo-400/20 text-brand-indigo text-xs font-medium">CapCut Pro / Desktop</span>
+                    <span class="px-3 py-1 rounded-lg bg-indigo-500/10 border border-indigo-400/20 text-brand-indigo text-xs font-medium">Reels & TikTok</span>
+                    <span class="px-3 py-1 rounded-lg bg-indigo-500/10 border border-indigo-400/20 text-brand-indigo text-xs font-medium">Keyframes & Transiciones</span>
+                    <span class="px-3 py-1 rounded-lg bg-indigo-500/10 border border-indigo-400/20 text-brand-indigo text-xs font-medium">Subtítulos Dinámicos</span>
+                    <span class="px-3 py-1 rounded-lg bg-indigo-500/10 border border-indigo-400/20 text-brand-indigo text-xs font-medium">Formatos 9:16 & 16:9</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. HABILIDADES (SKILLS)
+    =========================================== -->
+    <section id="habilidades" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-cyan">Stack & Competencias</span>
+            <h2 class="font-heading font-bold text-3xl sm:text-4xl text-white mt-2">Habilidades</h2>
+            <div class="w-16 h-1 bg-gradient-brand mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Habilidades Técnicas -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8">
+                <h3 class="font-heading font-bold text-xl text-white mb-6 flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-sky-500/15 text-brand-cyan flex items-center justify-center">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </span>
+                    Habilidades Técnicas
+                </h3>
+
+                <div class="space-y-5">
+                    <!-- Flutter & Dart -->
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1.5">
+                            <span class="text-slate-200 flex items-center gap-2"><i class="fa-solid fa-mobile-screen text-brand-cyan"></i> Flutter & Dart</span>
+                            <span class="text-brand-cyan font-bold">85%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-dark-900 rounded-full overflow-hidden border border-white/5">
+                            <div class="h-full bg-gradient-to-r from-sky-400 to-indigo-500 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Edición de Video CapCut -->
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1.5">
+                            <span class="text-slate-200 flex items-center gap-2"><i class="fa-solid fa-video text-brand-indigo"></i> Edición de Video (CapCut)</span>
+                            <span class="text-brand-indigo font-bold">80%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-dark-900 rounded-full overflow-hidden border border-white/5">
+                            <div class="h-full bg-gradient-to-r from-indigo-400 to-purple-500 rounded-full" style="width: 80%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Bases de Datos & Firebase -->
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1.5">
+                            <span class="text-slate-200 flex items-center gap-2"><i class="fa-solid fa-fire text-amber-400"></i> Bases de Datos & Firebase (SQLite / Firestore / MySQL)</span>
+                            <span class="text-brand-cyan font-bold">75%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-dark-900 rounded-full overflow-hidden border border-white/5">
+                            <div class="h-full bg-gradient-to-r from-sky-400 to-indigo-500 rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Diseño UI (Figma) -->
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1.5">
+                            <span class="text-slate-200 flex items-center gap-2"><i class="fa-brands fa-figma text-pink-400"></i> Diseño UI/UX (Figma)</span>
+                            <span class="text-brand-indigo font-bold">70%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-dark-900 rounded-full overflow-hidden border border-white/5">
+                            <div class="h-full bg-gradient-to-r from-indigo-400 to-purple-500 rounded-full" style="width: 70%"></div>
+                        </div>
+                    </div>
+
+                    <!-- HTML & CSS -->
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1.5">
+                            <span class="text-slate-200 flex items-center gap-2"><i class="fa-brands fa-html5 text-orange-400"></i> HTML5 & CSS3</span>
+                            <span class="text-brand-cyan font-bold">55%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-dark-900 rounded-full overflow-hidden border border-white/5">
+                            <div class="h-full bg-gradient-to-r from-sky-400 to-indigo-500 rounded-full" style="width: 55%"></div>
+                        </div>
+                    </div>
+
+                    <!-- JavaScript -->
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1.5">
+                            <span class="text-slate-200 flex items-center gap-2"><i class="fa-brands fa-js text-yellow-400"></i> JavaScript / Node.js</span>
+                            <span class="text-brand-cyan font-bold">50%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-dark-900 rounded-full overflow-hidden border border-white/5">
+                            <div class="h-full bg-gradient-to-r from-sky-400 to-indigo-500 rounded-full" style="width: 50%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Java -->
+                    <div>
+                        <div class="flex justify-between text-sm font-medium mb-1.5">
+                            <span class="text-slate-200 flex items-center gap-2"><i class="fa-brands fa-java text-red-400"></i> Java</span>
+                            <span class="text-brand-cyan font-bold">35%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-dark-900 rounded-full overflow-hidden border border-white/5">
+                            <div class="h-full bg-gradient-to-r from-sky-400 to-indigo-500 rounded-full" style="width: 35%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Habilidades Blandas -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
                 <div>
-                    <h2>Multimobil</h2>
-                    <p>Este diseño se realizó para hacer un aplicativo movil que 
-                        estuve practicando, con el objetivo de buscar información 
-                        de celulares, precios y tiendas en donde comprar.
+                    <h3 class="font-heading font-bold text-xl text-white mb-6 flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-indigo-500/15 text-brand-indigo flex items-center justify-center">
+                            <i class="fa-solid fa-users-gear"></i>
+                        </span>
+                        Habilidades Blandas
+                    </h3>
+
+                    <div class="space-y-5">
+                        <!-- Puntualidad -->
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1.5">
+                                <span class="text-slate-200">Puntualidad</span>
+                                <span class="text-brand-cyan font-bold">90%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-dark-900 rounded-full overflow-hidden border border-white/5">
+                                <div class="h-full bg-gradient-to-r from-emerald-400 to-sky-400 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Responsabilidad -->
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1.5">
+                                <span class="text-slate-200">Responsabilidad</span>
+                                <span class="text-brand-cyan font-bold">85%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-dark-900 rounded-full overflow-hidden border border-white/5">
+                                <div class="h-full bg-gradient-to-r from-emerald-400 to-sky-400 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Trabajo en Equipo -->
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1.5">
+                                <span class="text-slate-200">Trabajo en Equipo</span>
+                                <span class="text-brand-indigo font-bold">80%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-dark-900 rounded-full overflow-hidden border border-white/5">
+                                <div class="h-full bg-gradient-to-r from-sky-400 to-indigo-500 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Creatividad -->
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1.5">
+                                <span class="text-slate-200">Creatividad e Innovación</span>
+                                <span class="text-brand-indigo font-bold">80%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-dark-900 rounded-full overflow-hidden border border-white/5">
+                                <div class="h-full bg-gradient-to-r from-sky-400 to-indigo-500 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Comunicación -->
+                        <div>
+                            <div class="flex justify-between text-sm font-medium mb-1.5">
+                                <span class="text-slate-200">Comunicación Efectiva</span>
+                                <span class="text-brand-cyan font-bold">70%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-dark-900 rounded-full overflow-hidden border border-white/5">
+                                <div class="h-full bg-gradient-to-r from-sky-400 to-indigo-500 rounded-full" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta resumen de metodología -->
+                <div class="mt-8 p-4 rounded-2xl bg-dark-900/80 border border-sky-400/15 flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-brand-cyan flex items-center justify-center flex-shrink-0 text-lg">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Enfoque orientado a resultados: desde el prototipado en <strong class="text-white">Figma</strong> y desarrollo limpio en <strong class="text-white">Flutter</strong>, hasta su lanzamiento y difusión en video.
                     </p>
                 </div>
-                <div class="design">
-                    <img src="imagenes/UI2.png">
-                    <a href="https://www.figma.com/file/mIbRePJ7RYpldPze4cWYSQ/Untitled?type=design&node-id=0%3A1&mode=design&t=hQhFDCbhILwqbiVb-1" target="_blank">
-                    <div class="overlay">
-                        <h3>Escanear código QR</h3>
-                        <p>Terminado</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. TRAYECTORIA: EDUCACIÓN Y EXPERIENCIA
+    =========================================== -->
+    <section id="experiencia" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-cyan">Currículum Vitae</span>
+            <h2 class="font-heading font-bold text-3xl sm:text-4xl text-white mt-2">Educación y Experiencia</h2>
+            <div class="w-16 h-1 bg-gradient-brand mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- Columna Educación -->
+            <div class="lg:col-span-5 space-y-6">
+                <h3 class="font-heading font-bold text-xl text-white flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-sky-500/15 text-brand-cyan flex items-center justify-center">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </span>
+                    Formación Académica
+                </h3>
+
+                <div class="glass-card rounded-3xl p-6 sm:p-7 relative border-l-4 border-l-brand-cyan">
+                    <span class="inline-block px-3 py-1 rounded-full bg-sky-500/15 text-brand-cyan text-xs font-semibold mb-3">
+                        2020 - 2024
+                    </span>
+                    <h4 class="font-heading font-bold text-xl text-white">
+                        Ingeniería de Sistemas e Informática
+                    </h4>
+                    <p class="text-brand-indigo font-medium text-sm mt-1">
+                        Universidad Tecnológica del Perú (UTP)
+                    </p>
+                    <p class="text-slate-300 text-sm leading-relaxed mt-4">
+                        Formación sólida en ingeniería de software, arquitectura de sistemas, bases de datos y desarrollo de aplicaciones. Reconocido dentro del <strong class="text-white">Quinto Superior</strong> de la carrera por rendimiento académico destacado.
+                    </p>
+                    <div class="mt-4 pt-4 border-t border-white/10 flex items-center gap-2 text-xs text-emerald-400 font-semibold">
+                        <i class="fa-solid fa-medal"></i> Mérito Académico: Quinto Superior
                     </div>
-                    </a>
                 </div>
             </div>
 
-            <div class="galeria-design">
-                <div>
-                <h2>Lista de apuntes</h2>
-                <p>Este diseño se hizo para un aplicativo movil que estuve realizando, 
-                    con el objetivo de que los usuarios puedan apuntar sus ganacias y 
-                    gastos que hayan tenido cada dia.
-                </p>
-                </div>
-                <div class="design">
-                    <img src="imagenes/UI3.png">
-                    <a href="https://www.figma.com/file/7HNwcaUfIe7YbWcegnbdc6/Untitled?type=design&mode=design&t=hQhFDCbhILwqbiVb-1" target="_blank">
-                    <div class="overlay">
-                        <h3>Escanear código QR</h3>
-                        <p>Terminado</p>
-                    </div>
-                    </a>
-                </div>
-            </div>
+            <!-- Columna Experiencia y Proyectos -->
+            <div class="lg:col-span-7 space-y-6">
+                <h3 class="font-heading font-bold text-xl text-white flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-indigo-500/15 text-brand-indigo flex items-center justify-center">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </span>
+                    Experiencia Profesional y Proyectos
+                </h3>
 
-            <div class="galeria-design">
-                <div>
-                <h2>Reporte de incidencias</h2>
-                <p>Este diseño se hizo para un aplicativo movil y web, en lo cual esta dirigido
-                    para la municipalidad de chiclayo, con el objetivo de que los usuarios puedan
-                    hacer sus reportes en una app y web.
-                </p>
-                </div>
-                <div class="design">
-                    <img src="imagenes/UI4.png">
-                    <a href="https://www.figma.com/design/ewEtyjuyu6DZ2g93rMTQgE/Figma-basics?node-id=1669-162202&t=IZixa39Y7OWFBxm5-1" target="_blank">
-                    <div class="overlay">
-                        <h3>Escanear código QR</h3>
-                        <p>Terminado</p>
+                <!-- Timeline -->
+                <div class="relative border-l-2 border-slate-700/80 ml-3.5 pl-6 sm:pl-8 space-y-8">
+                    
+                    <!-- 1. NUEVO: Desarrollador Móvil Flutter - Horizonte Ed -->
+                    <div class="relative glass-card rounded-2xl p-5 sm:p-6 border border-brand-cyan/40 shadow-lg shadow-sky-500/10">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-brand-cyan ring-4 ring-dark-900 shadow-[0_0_12px_#38bdf8]"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full bg-sky-500/20 text-brand-cyan text-xs font-bold">
+                                Agosto 2026 – Diciembre 2026
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-400 text-xs font-semibold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Experiencia Reciente
+                            </span>
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-white">Desarrollador Móvil Flutter</h4>
+                        <p class="text-brand-indigo text-sm font-semibold mb-3">Horizonte Ed</p>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300 list-disc list-inside">
+                            <li>Implementación de login con Google y validación de licencias, cupos y módulos por colegio.</li>
+                            <li>Diseño y optimización de UI/UX enfocada en una experiencia clara y fluida para niños.</li>
+                            <li>Estructuración de modelos de datos en <strong class="text-white">Firebase</strong> para colegios, dispositivos y módulos sin datos de menores.</li>
+                            <li>Creación de animaciones interactivas pensadas para acompañar el aprendizaje infantil.</li>
+                            <li>Soporte offline y caché local para mantener el uso continuo sin conexión estable.</li>
+                            <li>Optimización de recursos y rendimiento para una carga ágil en distintos equipos.</li>
+                        </ul>
                     </div>
-                    </a>
+
+                    <!-- 2. Practicante Flutter - Inspira Te ilumina -->
+                    <div class="relative glass-card rounded-2xl p-5 sm:p-6">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-brand-cyan ring-4 ring-dark-900"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full bg-sky-500/15 text-brand-cyan text-xs font-semibold">
+                                14/07/2025 - 28/02/2026
+                            </span>
+                            <span class="text-xs font-medium text-slate-400">StartUp</span>
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-white">Practicante Desarrollador Flutter</h4>
+                        <p class="text-brand-indigo text-sm font-medium mb-3">Inspira Te ilumina</p>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300 list-disc list-inside">
+                            <li>Optimización de interfaces y vistas para elevar la experiencia de usuario (UX).</li>
+                            <li>Resolución de errores críticos y crashes mediante diagnóstico en <strong class="text-white">Firebase Crashlytics</strong>.</li>
+                            <li>Desarrollo de <strong class="text-white">Cloud Functions con Node.js</strong> para lógica de negocio en Firebase.</li>
+                            <li>Implementación de notificaciones push mediante <strong class="text-white">Firebase Cloud Messaging (FCM)</strong>.</li>
+                            <li>Modelado de datos para la arquitectura de nuevas funcionalidades.</li>
+                            <li>Integración nativa de <strong class="text-brand-cyan">Google Wallet</strong> y pasarela de pagos <strong class="text-brand-cyan">Mercado Pago</strong>.</li>
+                            <li>Diseño UI/UX para nuevas secciones y pantallas de la aplicación móvil.</li>
+                        </ul>
+                    </div>
+
+                    <!-- 3. MetaUp -->
+                    <div class="relative glass-card rounded-2xl p-5 sm:p-6">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-brand-indigo ring-4 ring-dark-900"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full bg-indigo-500/15 text-brand-indigo text-xs font-semibold">
+                                27/01/2025 - 06/03/2025
+                            </span>
+                            <span class="text-xs font-medium text-emerald-400">Publicado en Play Store</span>
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-white">MetaUp: Logros y Objetivos</h4>
+                        <p class="text-slate-400 text-xs font-medium mb-3">Proyecto Personal • App Móvil Flutter</p>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
+                            Aplicación diseñada para organizar y alcanzar metas personales mediante registro de objetivos, gestión de tareas, recordatorios con notificaciones locales programadas y generación de copias de seguridad.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-0.5 rounded bg-white/5 text-slate-300 text-xs">Riverpod</span>
+                            <span class="px-2.5 py-0.5 rounded bg-white/5 text-slate-300 text-xs">Clean Architecture</span>
+                            <span class="px-2.5 py-0.5 rounded bg-white/5 text-slate-300 text-xs">SQLite</span>
+                            <span class="px-2.5 py-0.5 rounded bg-white/5 text-slate-300 text-xs">Local Notifications</span>
+                            <span class="px-2.5 py-0.5 rounded bg-white/5 text-slate-300 text-xs">Shared Preferences</span>
+                        </div>
+                    </div>
+
+                    <!-- 4. InfoMovil -->
+                    <div class="relative glass-card rounded-2xl p-5 sm:p-6">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-brand-indigo ring-4 ring-dark-900"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full bg-indigo-500/15 text-brand-indigo text-xs font-semibold">
+                                18/11/2024 - 15/01/2025
+                            </span>
+                            <span class="text-xs font-medium text-emerald-400">Publicado en Play Store</span>
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-white">InfoMovil: Comparar Teléfonos</h4>
+                        <p class="text-slate-400 text-xs font-medium mb-3">Proyecto Personal • App Móvil Flutter</p>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
+                            Permite explorar especificaciones técnicas de smartphones recientes, comparar dos dispositivos lado a lado e integrar consultas predefinidas hacia ChatGPT para analizar diferencias clave.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-0.5 rounded bg-white/5 text-slate-300 text-xs">Riverpod</span>
+                            <span class="px-2.5 py-0.5 rounded bg-white/5 text-slate-300 text-xs">Clean Architecture</span>
+                            <span class="px-2.5 py-0.5 rounded bg-white/5 text-slate-300 text-xs">SQLFlite</span>
+                            <span class="px-2.5 py-0.5 rounded bg-white/5 text-slate-300 text-xs">HTTP / API</span>
+                        </div>
+                    </div>
+
+                    <!-- 5. Recetas Sabor Peruano -->
+                    <div class="relative glass-card rounded-2xl p-5 sm:p-6">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-brand-indigo ring-4 ring-dark-900"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full bg-indigo-500/15 text-brand-indigo text-xs font-semibold">
+                                10/09/2024 - 04/11/2024
+                            </span>
+                            <span class="text-xs font-medium text-emerald-400">Publicado en Play Store</span>
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-white">Recetas Sabor Peruano</h4>
+                        <p class="text-slate-400 text-xs font-medium mb-3">Primera App Publicada en Google Play Store</p>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
+                            Aplicación gastronómica dedicada a la cocina peruana, integrando recetas detalladas junto con tutoriales en video de YouTube para guiar paso a paso al usuario.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-0.5 rounded bg-white/5 text-slate-300 text-xs">Riverpod</span>
+                            <span class="px-2.5 py-0.5 rounded bg-white/5 text-slate-300 text-xs">Clean Architecture</span>
+                            <span class="px-2.5 py-0.5 rounded bg-white/5 text-slate-300 text-xs">SQLFlite</span>
+                            <span class="px-2.5 py-0.5 rounded bg-white/5 text-slate-300 text-xs">Shared Preferences</span>
+                        </div>
+                    </div>
+
+                    <!-- 6. App Reporte Incidencias -->
+                    <div class="relative glass-card rounded-2xl p-5 sm:p-6">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-slate-500 ring-4 ring-dark-900"></span>
+                        <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-xs font-semibold">
+                            2024
+                        </span>
+                        <h4 class="font-heading font-bold text-lg text-white mt-2">App Móvil de Reporte de Incidencias</h4>
+                        <p class="text-slate-400 text-xs font-medium mb-2">Universidad Tecnológica del Perú (UTP)</p>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Desarrollo de la fase móvil de un ecosistema integral (gestión de inventario, gestión de incidencias y aplicativo móvil), encargándome de la construcción de la app móvil para el registro ciudadano de incidencias.
+                        </p>
+                    </div>
+
+                    <!-- 7. Practicante Soporte Técnico -->
+                    <div class="relative glass-card rounded-2xl p-5 sm:p-6">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-slate-500 ring-4 ring-dark-900"></span>
+                        <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 text-xs font-semibold">
+                            18/08/2023 - 18/12/2023
+                        </span>
+                        <h4 class="font-heading font-bold text-lg text-white mt-2">Practicante en Soporte Técnico y Redes</h4>
+                        <p class="text-slate-400 text-xs font-medium mb-2">Municipalidad Provincial de Chiclayo - GTIE</p>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Mantenimiento preventivo y correctivo de equipos de cómputo, cableado estructurado de red, configuración de switches, cámaras de videovigilancia y control de inventario tecnológico.
+                        </p>
+                    </div>
+
                 </div>
             </div>
         </div>
     </section>
-    <!--OCTAVA SECCION-->
-    <section class="videos" id="videos">
-        <div class="contenedor-oct">
-            <h2>Videos Publicitarios</h2>
-            <p>Comparto contenido en video (reels y publicaciones tradicionales) como parte de la estrategia de promoción de mis apps.</p>
-            <div class="galeria-video">
-                <div class="video">
-                    <img src="imagenes/tiktok.jpg">
-                    <a href="https://www.tiktok.com/@develteam_tics?is_from_webapp=1&sender_device=pc" target="_blank">
-                    <div class="overlay">
-                        <h3>Tik tok</h3>
-                        <p>Ingrese</p>
+
+    <!-- ==========================================
+         7. PORTAFOLIO DE APLICACIONES MÓVILES (FLUTTER)
+    =========================================== -->
+    <section id="apps" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-cyan">Desarrollo Android / Flutter</span>
+            <h2 class="font-heading font-bold text-3xl sm:text-4xl text-white mt-2">Aplicaciones Móviles</h2>
+            <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                Aplicaciones desarrolladas con Flutter bajo Arquitectura Limpia y Riverpod, publicadas y disponibles en Google Play Store.
+            </p>
+            <div class="w-16 h-1 bg-gradient-brand mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- App 1: Recetas Sabor Peruano -->
+            <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+                <div>
+                    <div class="relative h-56 bg-dark-800 overflow-hidden">
+                        <img src="imagenes/app_receta.png" 
+                             alt="Recetas Sabor Peruano" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/38bdf8?text=Recetas+Sabor+Peruano';">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-emerald-500/90 text-white text-xs font-bold shadow-lg backdrop-blur-sm">
+                            <i class="fa-brands fa-google-play mr-1"></i> Play Store
+                        </span>
                     </div>
+                    <div class="p-6">
+                        <h3 class="font-heading font-bold text-xl text-white group-hover:text-brand-cyan transition-colors">
+                            Recetas Sabor Peruano
+                        </h3>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                            Recetario gastronómico peruano con integración de videos tutoriales de YouTube y almacenamiento local.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                            <span class="px-2.5 py-0.5 rounded bg-sky-500/10 text-brand-cyan text-xs font-medium">Flutter</span>
+                            <span class="px-2.5 py-0.5 rounded bg-sky-500/10 text-brand-cyan text-xs font-medium">Riverpod</span>
+                            <span class="px-2.5 py-0.5 rounded bg-sky-500/10 text-brand-cyan text-xs font-medium">SQLFlite</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <a href="https://play.google.com/store/apps/details?id=com.recetasperuanasapp.blogspot&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-brand-cyan hover:text-dark-950 text-white text-xs font-semibold flex items-center justify-center gap-2 border border-white/10 transition-all">
+                        <i class="fa-brands fa-google-play"></i> Ver en Play Store
                     </a>
                 </div>
-                <div class="video">
-                    <img src="imagenes/youtube.png">
-                    <a href="https://www.youtube.com/@saborrecetasperuanas" target="_blank">
-                    <div class="overlay">
-                        <h3>Youtube</h3>
-                        <p>Ingrese</p>
+            </div>
+
+            <!-- App 2: InfoMovil -->
+            <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+                <div>
+                    <div class="relative h-56 bg-dark-800 overflow-hidden">
+                        <img src="imagenes/app_infomovil.png" 
+                             alt="InfoMovil: comparar teléfonos" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/818cf8?text=InfoMovil+App';">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-emerald-500/90 text-white text-xs font-bold shadow-lg backdrop-blur-sm">
+                            <i class="fa-brands fa-google-play mr-1"></i> Play Store
+                        </span>
                     </div>
+                    <div class="p-6">
+                        <h3 class="font-heading font-bold text-xl text-white group-hover:text-brand-cyan transition-colors">
+                            InfoMovil: Comparar Teléfonos
+                        </h3>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                            Comparador técnico de smartphones modernos con conexión API y consultas asistidas por IA (ChatGPT).
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                            <span class="px-2.5 py-0.5 rounded bg-sky-500/10 text-brand-cyan text-xs font-medium">Clean Arch</span>
+                            <span class="px-2.5 py-0.5 rounded bg-sky-500/10 text-brand-cyan text-xs font-medium">API HTTP</span>
+                            <span class="px-2.5 py-0.5 rounded bg-sky-500/10 text-brand-cyan text-xs font-medium">Riverpod</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <a href="https://play.google.com/store/apps/details?id=com.infomoviliaapp.blogspot&hl=es_419" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-brand-cyan hover:text-dark-950 text-white text-xs font-semibold flex items-center justify-center gap-2 border border-white/10 transition-all">
+                        <i class="fa-brands fa-google-play"></i> Ver en Play Store
                     </a>
                 </div>
-                <div class="video">
-                    <img src="imagenes/Instagram.jpg">
-                    <a href="https://www.instagram.com/develteam_tics?igsh=ajkxeTJmazUxbXhv" target="_blank">
-                    <div class="overlay">
-                        <h3>Instagram</h3>
-                        <p>Ingrese</p>
+            </div>
+
+            <!-- App 3: MetaUp -->
+            <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+                <div>
+                    <div class="relative h-56 bg-dark-800 overflow-hidden">
+                        <img src="imagenes/app_metaup.png" 
+                             alt="MetaUp - logros y objetivos" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/111827/38bdf8?text=MetaUp+App';">
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-emerald-500/90 text-white text-xs font-bold shadow-lg backdrop-blur-sm">
+                            <i class="fa-brands fa-google-play mr-1"></i> Play Store
+                        </span>
                     </div>
+                    <div class="p-6">
+                        <h3 class="font-heading font-bold text-xl text-white group-hover:text-brand-cyan transition-colors">
+                            MetaUp - Logros y Objetivos
+                        </h3>
+                        <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                            Gestor de productividad personal con seguimiento de metas, notificaciones programadas y backup local.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                            <span class="px-2.5 py-0.5 rounded bg-sky-500/10 text-brand-cyan text-xs font-medium">SQLite</span>
+                            <span class="px-2.5 py-0.5 rounded bg-sky-500/10 text-brand-cyan text-xs font-medium">Notifications</span>
+                            <span class="px-2.5 py-0.5 rounded bg-sky-500/10 text-brand-cyan text-xs font-medium">Riverpod</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <a href="https://play.google.com/store/apps/details?id=com.metaupapp.blogspot&hl=es_419" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-brand-cyan hover:text-dark-950 text-white text-xs font-semibold flex items-center justify-center gap-2 border border-white/10 transition-all">
+                        <i class="fa-brands fa-google-play"></i> Ver en Play Store
                     </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         8. DISEÑO UI (FIGMA)
+    =========================================== -->
+    <section id="diseno-ui" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-cyan">Prototipado & Experiencia Visual</span>
+            <h2 class="font-heading font-bold text-3xl sm:text-4xl text-white mt-2">Diseño UI (Figma)</h2>
+            <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                Interfaces móviles y flujos de usuario diseñados en Figma con enfoque en claridad, jerarquía visual y usabilidad.
+            </p>
+            <div class="w-16 h-1 bg-gradient-brand mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- UI 1 -->
+            <div class="glass-card rounded-3xl overflow-hidden flex flex-col sm:flex-row group">
+                <div class="sm:w-2/5 h-48 sm:h-auto bg-dark-800 relative overflow-hidden">
+                    <img src="imagenes/UI1.png" alt="Droguería Corporación Centralfarma EIRL" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/500x400/111827/38bdf8?text=UI+Centralfarma';">
+                </div>
+                <div class="p-6 sm:w-3/5 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-cyan">Figma • App Móvil</span>
+                        <h3 class="font-heading font-bold text-lg text-white mt-1">Droguería Corporación Centralfarma EIRL</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                            Diseño UI para aplicativo móvil orientado al control logístico y seguimiento de envíos de productos farmacéuticos.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-white/10">
+                        <a href="https://www.figma.com/file/ZT2p0af8mtbafGznOgcFFh/Figma-Basics?type=design&node-id=0%3A286&mode=design&t=hQhFDCbhILwqbiVb-1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold text-brand-cyan hover:underline">
+                            <i class="fa-brands fa-figma"></i> Ver Prototipo en Figma <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UI 2 -->
+            <div class="glass-card rounded-3xl overflow-hidden flex flex-col sm:flex-row group">
+                <div class="sm:w-2/5 h-48 sm:h-auto bg-dark-800 relative overflow-hidden">
+                    <img src="imagenes/UI2.png" alt="Multimobil" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/500x400/111827/818cf8?text=UI+Multimobil';">
+                </div>
+                <div class="p-6 sm:w-3/5 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-indigo">Figma • Catálogo Móvil</span>
+                        <h3 class="font-heading font-bold text-lg text-white mt-1">Multimobil</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                            Interfaz de aplicación móvil para búsqueda de especificaciones de smartphones, comparativa de precios y puntos de venta.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-white/10">
+                        <a href="https://www.figma.com/file/mIbRePJ7RYpldPze4cWYSQ/Untitled?type=design&node-id=0%3A1&mode=design&t=hQhFDCbhILwqbiVb-1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold text-brand-indigo hover:underline">
+                            <i class="fa-brands fa-figma"></i> Ver Prototipo en Figma <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UI 3 -->
+            <div class="glass-card rounded-3xl overflow-hidden flex flex-col sm:flex-row group">
+                <div class="sm:w-2/5 h-48 sm:h-auto bg-dark-800 relative overflow-hidden">
+                    <img src="imagenes/UI3.png" alt="Lista de apuntes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/500x400/111827/38bdf8?text=UI+Finanzas';">
+                </div>
+                <div class="p-6 sm:w-3/5 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-cyan">Figma • Finanzas Personales</span>
+                        <h3 class="font-heading font-bold text-lg text-white mt-1">Lista de Apuntes Financieros</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                            Diseño intuitivo para que los usuarios registren de manera rápida sus ganancias y gastos cotidianos.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-white/10">
+                        <a href="https://www.figma.com/file/7HNwcaUfIe7YbWcegnbdc6/Untitled?type=design&mode=design&t=hQhFDCbhILwqbiVb-1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold text-brand-cyan hover:underline">
+                            <i class="fa-brands fa-figma"></i> Ver Prototipo en Figma <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UI 4 -->
+            <div class="glass-card rounded-3xl overflow-hidden flex flex-col sm:flex-row group">
+                <div class="sm:w-2/5 h-48 sm:h-auto bg-dark-800 relative overflow-hidden">
+                    <img src="imagenes/UI4.png" alt="Reporte de incidencias" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/500x400/111827/818cf8?text=UI+Incidencias';">
+                </div>
+                <div class="p-6 sm:w-3/5 flex flex-col justify-between">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-indigo">Figma • Gestión Ciudadana</span>
+                        <h3 class="font-heading font-bold text-lg text-white mt-1">Reporte de Incidencias Municipal</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                            Interfaz diseñada para la Municipalidad de Chiclayo orientada a la gestión y reporte ciudadano de incidencias.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-white/10">
+                        <a href="https://www.figma.com/design/ewEtyjuyu6DZ2g93rMTQgE/Figma-basics?node-id=1669-162202&t=IZixa39Y7OWFBxm5-1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold text-brand-indigo hover:underline">
+                            <i class="fa-brands fa-figma"></i> Ver Prototipo en Figma <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
-    <!--FOOTER-->
-    <footer>
-        <a href="#inicio" class="arriba">
+
+    <!-- ==========================================
+         9. VIDEOS PUBLICITARIOS & EDICIÓN CON CAPCUT
+    =========================================== -->
+    <section id="videos" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-indigo">Producción Audiovisual con CapCut</span>
+            <h2 class="font-heading font-bold text-3xl sm:text-4xl text-white mt-2">Videos Publicitarios & Edición</h2>
+            <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                Creación y edición de contenido en <strong class="text-white">CapCut</strong> (sincronización musical, subtítulos dinámicos, keyframes, efectos visuales y transiciones) para promocionar mis aplicaciones móviles y compartir ediciones musicales.
+            </p>
+            <div class="w-16 h-1 bg-gradient-brand mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Canal 1: YouTube - RJ Edits Music -->
+            <a href="https://youtube.com/@rjeditsmusic?si=7i_z84R0doYYwBU6" target="_blank" rel="noopener noreferrer" class="glass-card rounded-3xl overflow-hidden group block">
+                <div class="relative h-52 bg-dark-800 overflow-hidden">
+                    <img src="imagenes/youtube.png" alt="YouTube RJ Edits Music" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/ef4444?text=RJ+Edits+Music';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/50 to-transparent"></div>
+                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-red-600/90 text-white text-[11px] font-bold">
+                        YouTube
+                    </span>
+                    <div class="absolute bottom-4 left-5 right-5 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-red-600/90 flex items-center justify-center text-white text-lg">
+                                <i class="fa-brands fa-youtube"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-base text-white">RJ Edits Music</h3>
+                                <p class="text-xs text-slate-300">@rjeditsmusic</p>
+                            </div>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-white/10 group-hover:bg-red-500 flex items-center justify-center text-white transition-colors">
+                            <i class="fa-solid fa-play text-xs"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <p class="text-xs sm:text-sm text-slate-300">
+                        Canal dedicado a ediciones musicales y visuales creadas en CapCut con sincronización de ritmo y efectos dinámicos.
+                    </p>
+                </div>
+            </a>
+
+            <!-- Canal 2: YouTube - Sabor Recetas Peruanas -->
+            <a href="https://www.youtube.com/@saborrecetasperuanas" target="_blank" rel="noopener noreferrer" class="glass-card rounded-3xl overflow-hidden group block">
+                <div class="relative h-52 bg-dark-800 overflow-hidden">
+                    <img src="imagenes/youtube.png" alt="YouTube Sabor Recetas Peruanas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/ef4444?text=Recetas+Sabor+Peruano';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/50 to-transparent"></div>
+                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-red-600/90 text-white text-[11px] font-bold">
+                        YouTube
+                    </span>
+                    <div class="absolute bottom-4 left-5 right-5 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-red-600/90 flex items-center justify-center text-white text-lg">
+                                <i class="fa-brands fa-youtube"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-base text-white">Recetas Sabor Peruano</h3>
+                                <p class="text-xs text-slate-300">@saborrecetasperuanas</p>
+                            </div>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-white/10 group-hover:bg-red-500 flex items-center justify-center text-white transition-colors">
+                            <i class="fa-solid fa-play text-xs"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <p class="text-xs sm:text-sm text-slate-300">
+                        Videos tutoriales gastronómicos y Shorts editados para complementar la experiencia de mi app móvil en Play Store.
+                    </p>
+                </div>
+            </a>
+
+            <!-- Canal 3: TikTok - Recetas Sabor Peruano -->
+            <a href="https://www.tiktok.com/@saborrecetasperuanas?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="glass-card rounded-3xl overflow-hidden group block">
+                <div class="relative h-52 bg-dark-800 overflow-hidden">
+                    <img src="imagenes/tiktok.jpg" alt="TikTok @saborrecetasperuanas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/38bdf8?text=TikTok+Recetas';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/50 to-transparent"></div>
+                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/80 border border-white/20 text-white text-[11px] font-bold">
+                        TikTok
+                    </span>
+                    <div class="absolute bottom-4 left-5 right-5 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-black/80 border border-white/15 flex items-center justify-center text-white text-lg">
+                                <i class="fa-brands fa-tiktok"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-base text-white">Recetas Sabor Peruano</h3>
+                                <p class="text-xs text-slate-300">@saborrecetasperuanas</p>
+                            </div>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-white/10 group-hover:bg-brand-cyan group-hover:text-dark-950 flex items-center justify-center text-white transition-colors">
+                            <i class="fa-solid fa-play text-xs"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <p class="text-xs sm:text-sm text-slate-300">
+                        Videos cortos verticales (9:16) dinámicos con cortes ágiles en CapCut para atraer tráfico hacia la aplicación móvil.
+                    </p>
+                </div>
+            </a>
+
+            <!-- Canal 4: TikTok - Develteam Tics -->
+            <a href="https://www.tiktok.com/@develteam_tics?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="glass-card rounded-3xl overflow-hidden group block">
+                <div class="relative h-52 bg-dark-800 overflow-hidden">
+                    <img src="imagenes/tiktok.jpg" alt="TikTok @develteam_tics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/38bdf8?text=TikTok+Develteam';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/50 to-transparent"></div>
+                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/80 border border-white/20 text-white text-[11px] font-bold">
+                        TikTok
+                    </span>
+                    <div class="absolute bottom-4 left-5 right-5 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-black/80 border border-white/15 flex items-center justify-center text-white text-lg">
+                                <i class="fa-brands fa-tiktok"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-base text-white">Develteam Tics</h3>
+                                <p class="text-xs text-slate-300">@develteam_tics</p>
+                            </div>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-white/10 group-hover:bg-brand-cyan group-hover:text-dark-950 flex items-center justify-center text-white transition-colors">
+                            <i class="fa-solid fa-play text-xs"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <p class="text-xs sm:text-sm text-slate-300">
+                        Contenido tecnológico y demostraciones promocionales editadas en CapCut destacando funciones de mis apps Flutter.
+                    </p>
+                </div>
+            </a>
+
+            <!-- Canal 5: Instagram - Recetas Sabor Peruano -->
+            <a href="https://www.instagram.com/saborrecetasperuanas?utm_source=ig_web_button_share_sheet&bqrl=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="glass-card rounded-3xl overflow-hidden group block">
+                <div class="relative h-52 bg-dark-800 overflow-hidden">
+                    <img src="imagenes/Instagram.jpg" alt="Instagram @saborrecetasperuanas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/ec4899?text=IG+Recetas';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/50 to-transparent"></div>
+                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-gradient-to-r from-amber-500 via-pink-500 to-purple-600 text-white text-[11px] font-bold">
+                        Instagram
+                    </span>
+                    <div class="absolute bottom-4 left-5 right-5 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white text-lg">
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-base text-white">Recetas Sabor Peruano</h3>
+                                <p class="text-xs text-slate-300">@saborrecetasperuanas</p>
+                            </div>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-white/10 group-hover:bg-pink-500 flex items-center justify-center text-white transition-colors">
+                            <i class="fa-solid fa-play text-xs"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <p class="text-xs sm:text-sm text-slate-300">
+                        Reels visuales con subtítulos animados y llamadas a la acción para impulsar descargas orgánicas en Play Store.
+                    </p>
+                </div>
+            </a>
+
+            <!-- Canal 6: Instagram - Develteam Tics -->
+            <a href="https://www.instagram.com/develteam_tics?igsh=ajkxeTJmazUxbXhv" target="_blank" rel="noopener noreferrer" class="glass-card rounded-3xl overflow-hidden group block">
+                <div class="relative h-52 bg-dark-800 overflow-hidden">
+                    <img src="imagenes/Instagram.jpg" alt="Instagram @develteam_tics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x400/0f172a/ec4899?text=IG+Develteam';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/50 to-transparent"></div>
+                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-gradient-to-r from-amber-500 via-pink-500 to-purple-600 text-white text-[11px] font-bold">
+                        Instagram
+                    </span>
+                    <div class="absolute bottom-4 left-5 right-5 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white text-lg">
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-base text-white">Develteam Tics</h3>
+                                <p class="text-xs text-slate-300">@develteam_tics</p>
+                            </div>
+                        </div>
+                        <span class="w-9 h-9 rounded-full bg-white/10 group-hover:bg-pink-500 flex items-center justify-center text-white transition-colors">
+                            <i class="fa-solid fa-play text-xs"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <p class="text-xs sm:text-sm text-slate-300">
+                        Reels promocionales y presentaciones visuales para difundir nuevos lanzamientos de aplicaciones móviles.
+                    </p>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         10. FOOTER
+    =========================================== -->
+    <footer class="relative border-t border-white/10 bg-dark-950/90 pt-14 pb-10 px-4 sm:px-6 lg:px-8 mt-12">
+        <!-- Botón Volver Arriba -->
+        <a href="#inicio" aria-label="Volver arriba" class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-2xl bg-gradient-brand text-white flex items-center justify-center shadow-lg shadow-sky-500/30 hover:-translate-y-1 transition-all">
             <i class="fa-solid fa-angles-up"></i>
         </a>
-        <div class="redes">
-            <a href="https://www.linkedin.com/in/junior-iba%C3%B1ez-009577236/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="https://github.com/junior-iba1904/junior-iba1904" target="_blank"><i class="fa-brands fa-github"></i></a>
+
+        <div class="max-w-7xl mx-auto flex flex-col items-center text-center space-y-6">
+            <a href="#inicio" class="font-heading font-extrabold text-2xl tracking-tight text-white">
+                JUNIOR<span class="text-brand-cyan">.DEV</span>
+            </a>
+
+            <p class="text-sm text-slate-400 max-w-md">
+                Desarrollador Móvil Flutter & Creador de Contenido Audiovisual con CapCut. Chiclayo, Perú.
+            </p>
+
+            <!-- Redes Sociales -->
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="https://www.linkedin.com/in/junior-iba%C3%B1ez-009577236/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-brand-cyan hover:text-dark-950 text-slate-300 flex items-center justify-center transition-all">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com/junior-iba1904/junior-iba1904" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white hover:text-dark-950 text-slate-300 flex items-center justify-center transition-all">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="https://youtube.com/@rjeditsmusic?si=7i_z84R0doYYwBU6" target="_blank" rel="noopener noreferrer" aria-label="YouTube RJ Edits Music" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-red-600 hover:text-white text-slate-300 flex items-center justify-center transition-all">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+                <a href="https://www.tiktok.com/@saborrecetasperuanas?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" aria-label="TikTok Recetas Sabor Peruano" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-pink-500 hover:text-white text-slate-300 flex items-center justify-center transition-all">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+                <a href="https://www.instagram.com/saborrecetasperuanas?utm_source=ig_web_button_share_sheet&bqrl=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram Recetas Sabor Peruano" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-purple-600 hover:text-white text-slate-300 flex items-center justify-center transition-all">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+            </div>
+
+            <div class="w-full pt-6 border-t border-white/5 text-xs text-slate-500">
+                &copy; 2026 Ralph Junior Ibañez Chanamé. Todos los derechos reservados.
+            </div>
         </div>
     </footer>
-    <script src="javascript/script.js"></script>
+
+    <!-- ==========================================
+         JAVASCRIPT INTERACTIVO
+    =========================================== -->
+    <script>
+        // 1. Menú Hamburguesa Móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // 2. Copiar Email al Portapapeles (con fallback seguro)
+        function copiarEmail() {
+            const email = 'ibanezjunior59@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // 3. Animaciones suaves al hacer scroll (Intersection Observer)
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            reveals.forEach(el => observer.observe(el));
+        });
+    </script>
 </body>
 </html>
